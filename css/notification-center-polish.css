@@ -1,0 +1,64 @@
+/* Active Plus — Notification Center visual refresh.
+   Presentation-only overrides; notification logic and data remain untouched. */
+#apcNoticeModal.apc-fb-backdrop{position:fixed;inset:0;z-index:1100;display:block;padding:0;background:rgba(15,23,42,.22);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#apcNoticeModal.apc-fb-backdrop[hidden]{display:none!important}
+#apcNoticeModal .apc-fb-panel{--notice-radius:20px;position:fixed!important;display:flex;flex-direction:column;width:min(440px,calc(100vw - 28px))!important;max-width:440px;max-height:min(780px,calc(100dvh - 88px));margin:0!important;padding:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--color-border) 82%,transparent);border-radius:var(--notice-radius);background:var(--color-surface);color:var(--color-text);box-shadow:0 24px 70px rgba(15,23,42,.24),0 4px 14px rgba(15,23,42,.10);transform:none!important}
+#apcNoticeModal .apc-fb-panel:before{display:none}
+#apcNoticeModal .apc-fb-header{flex:0 0 auto;min-height:68px;padding:17px 18px 14px;border:0;border-bottom:1px solid var(--color-border);background:var(--color-surface)}
+#apcNoticeModal .apc-fb-title{font-size:22px;font-weight:800;letter-spacing:-.035em}
+#apcNoticeModal .apc-fb-header-actions{gap:8px}
+#apcNoticeModal .apc-fb-mark-all{min-height:36px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--color-primary) 18%,var(--color-border));border-radius:10px;background:color-mix(in srgb,var(--color-primary) 8%,var(--color-surface));color:var(--color-primary);font-size:12px;font-weight:750}
+#apcNoticeModal .apc-fb-mark-all:hover{background:var(--color-primary);color:var(--color-on-accent)}
+#apcNoticeModal .apc-fb-close{width:36px;height:36px;border:1px solid var(--color-border);background:var(--color-surface-muted);color:var(--color-text-secondary);font-size:21px}
+#apcNoticeModal .apc-fb-status{flex:0 0 auto;margin:0;padding:11px 18px 9px;color:var(--color-text-secondary);font-size:12px;font-weight:650}
+#apcNoticeModal .apc-fb-filters{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin:0;padding:0 18px 12px;border:0}
+#apcNoticeModal .apc-fb-chip{min-height:34px;padding:7px 16px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-muted);color:var(--color-text-secondary);font-size:12px;font-weight:750}
+#apcNoticeModal .apc-fb-chip.active{border-color:var(--color-primary);background:var(--color-primary);color:var(--color-on-accent)}
+#apcNoticeModal .apc-fb-category-row{flex:0 0 auto;justify-content:flex-start;padding:0 18px 12px;border-bottom:1px solid var(--color-border)}
+#apcNoticeModal .apc-fb-category-select{width:100%;min-height:40px;padding:8px 36px 8px 12px;border:1px solid var(--color-border);border-radius:11px;background:var(--color-surface-muted);color:var(--color-text);font:inherit;font-size:13px}
+#apcNoticeModal .apc-pending-host{flex:0 0 auto;max-height:min(34vh,270px);overflow-y:auto;margin:0;padding:12px 16px 2px}
+#apcNoticeModal .apc-pending-queue{gap:10px;padding:12px;border:1px solid color-mix(in srgb,var(--color-warning) 25%,var(--color-border));border-radius:14px;background:color-mix(in srgb,var(--color-warning) 5%,var(--color-surface))}
+#apcNoticeModal .apc-pending-queue__head h3{font-size:13px}
+#apcNoticeModal .apc-pending-item{gap:9px;padding:11px 12px;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+#apcNoticeModal .apc-pending-item__name{font-size:13px}
+#apcNoticeModal .apc-pending-item__actions,#apcNoticeModal .apc-pending-item__reject-actions{gap:8px}
+#apcNoticeModal .apc-pending-btn{min-height:40px;border-radius:10px;font-size:12px}
+#apcNoticeModal .apc-fb-list{flex:1 1 auto;min-height:120px;max-height:none;padding:10px 12px 14px;gap:7px;overscroll-behavior:contain;background:var(--color-surface)}
+#apcNoticeModal .apc-fb-card{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:13px 14px;border:1px solid var(--color-border);border-radius:15px;background:var(--color-surface);transition:border-color .16s,background .16s,box-shadow .16s}
+#apcNoticeModal .apc-fb-card:hover{border-color:color-mix(in srgb,var(--color-primary) 35%,var(--color-border));background:var(--color-surface-muted)}
+#apcNoticeModal .apc-fb-card.apc-fb-unread{border-color:color-mix(in srgb,var(--color-primary) 25%,var(--color-border));border-inline-start:3px solid var(--color-primary);background:color-mix(in srgb,var(--color-primary) 6%,var(--color-surface))}
+#apcNoticeModal .apc-fb-avatar{width:42px;height:42px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(15,23,42,.035)}
+#apcNoticeModal .apc-fb-avatar svg{width:21px;height:21px}
+#apcNoticeModal .apc-fb-copy{gap:5px;padding-inline-end:8px}
+#apcNoticeModal .apc-fb-title-text{padding-inline-end:8px;font-size:14px;line-height:1.45;font-weight:700}
+#apcNoticeModal .apc-fb-meta{gap:6px;line-height:1.5}
+#apcNoticeModal .apc-fb-section{margin:0;padding:2px 8px;border-radius:6px;background:var(--color-surface-muted);font-size:10px;font-weight:700}
+#apcNoticeModal .apc-fb-priority{padding:2px 8px;font-size:10px;font-weight:750}
+#apcNoticeModal .apc-fb-preview{margin-top:1px;font-size:12px;line-height:1.55;-webkit-line-clamp:2}
+#apcNoticeModal .apc-fb-unread-dot{top:18px;right:15px;width:8px;height:8px}
+#apcNoticeModal .apc-fb-actions{gap:7px;margin-top:5px}
+#apcNoticeModal .apc-fb-action,#apcNoticeModal .apc-fb-expand{min-height:34px;padding:6px 11px;border-radius:9px;font-size:11px;font-weight:750}
+#apcNoticeModal .apc-fb-footer{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--color-border);background:var(--color-surface)}
+#apcNoticeModal .apc-fb-history-link,#apcNoticeModal .apc-fb-settings-link{min-height:42px;padding:8px 10px;border:1px solid var(--color-border);border-radius:11px;background:var(--color-surface-muted);color:var(--color-text);font-size:12px;font-weight:750}
+#apcNoticeModal .apc-fb-history-link:hover,#apcNoticeModal .apc-fb-settings-link:hover{border-color:var(--color-primary);color:var(--color-primary)}
+#apcNoticeModal .notice-empty{margin:12px 4px;padding:32px 18px;border-radius:16px}
+#apcNoticeModal .apc-fb-load-more{min-height:42px;margin:5px 2px;border-radius:11px}
+#apcNoticeModal [data-apc-notice-push]{flex:0 0 auto;margin:0 14px 10px;border-radius:12px}
+#apcNoticeModal .apc-fb-panel :focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+@media(max-width:600px){
+#apcNoticeModal.apc-fb-backdrop{display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.42);backdrop-filter:none;-webkit-backdrop-filter:none}
+#apcNoticeModal .apc-fb-panel{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none;height:min(88dvh,760px);max-height:88dvh;border-radius:22px 22px 0 0;border-bottom:0;animation:apc-notice-sheet-in .24s ease-out}
+#apcNoticeModal .apc-fb-header{padding:8px 16px 12px}
+#apcNoticeModal .apc-fb-handle{display:block;flex:0 0 auto;width:42px;height:4px;margin:9px auto 3px;border-radius:99px;background:var(--color-border)}
+#apcNoticeModal .apc-fb-status{padding:9px 16px 7px}
+#apcNoticeModal .apc-fb-filters{padding:0 16px 10px}
+#apcNoticeModal .apc-fb-category-row{padding:0 16px 10px}
+#apcNoticeModal .apc-pending-host{max-height:30vh;padding:10px 12px 2px}
+#apcNoticeModal .apc-fb-list{padding:9px 10px 12px}
+#apcNoticeModal .apc-fb-card{padding:11px;gap:10px}
+#apcNoticeModal .apc-fb-avatar{width:38px;height:38px;border-radius:12px}
+#apcNoticeModal .apc-fb-footer{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){#apcNoticeModal .apc-fb-title{font-size:19px}#apcNoticeModal .apc-fb-mark-all{padding-inline:9px;font-size:11px}#apcNoticeModal .apc-fb-footer{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#apcNoticeModal .apc-fb-panel{animation:none!important}#apcNoticeModal .apc-fb-card{transition:none}}
+@keyframes apc-notice-sheet-in{from{transform:translateY(24px);opacity:.8}to{transform:translateY(0);opacity:1}}
